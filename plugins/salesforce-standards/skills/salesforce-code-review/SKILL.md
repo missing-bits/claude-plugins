@@ -101,9 +101,11 @@ provision.
      sharing, or a platform limit, the finding states in one clause
      why it falls short of critical. Never invent a rule id.
    When a matching rule exists, citing its specific id is mandatory —
-   a bare `(standard: <skill>)` citation is not a valid finding. A
-   finding cites exactly one rule id; one location violating two
-   rules yields two findings. Critical findings carry the rule's kind
+   a bare `(standard: <skill>)` citation is not a valid finding. One
+   violation matched by two rules is one finding: it cites the rule
+   whose wording names the violation more narrowly and names the
+   other rule in one clause. A finding cites exactly one rule id; one
+   location with two distinct violations yields two findings. Critical findings carry the rule's kind
    inline (`…, kind: defect|hardening`); the Summary headline breaks
    critical counts down by kind (e.g. "critical: 33 — 12 defect,
    21 hardening"). The Run scope is given by the caller and never
