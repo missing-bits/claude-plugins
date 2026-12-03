@@ -23,6 +23,16 @@
       "name": "project-memory",
       "source": "./plugins/project-memory",
       "description": "In-repo project memory: committed Team memory and git-ignored per-user Private memory, with grooming (memory-review-session), migration (migrate-memory), and the Auto-memory redirect (redirect-memory) skills, shipped as a Rules payload"
+    },
+    {
+      "name": "tooling-standards",
+      "source": { "source": "github", "repo": "missing-bits/tooling-standards" },
+      "description": "Standards for working with developer tools"
+    },
+    {
+      "name": "elixir-standards",
+      "source": { "source": "github", "repo": "missing-bits/elixir-standards" },
+      "description": "Elixir coding standards for the Mix + ExUnit + Ecto + Phoenix toolchain"
     }
   ]
 }
