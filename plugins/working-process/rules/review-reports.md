@@ -182,9 +182,13 @@ for tagged rules the rule id names the class; for `rule: none`
 findings the class is the one the candidate-gap offer names. The
 finding's body enumerates every violating site — line numbers, or the
 domain's stable key where lines do not apply — and the finding
-anchors and sorts by its first violating site. One location violating
-two rules yields two findings. `findings:` counts therefore mean: the
-number of (violation class, file-or-project) pairs to fix.
+anchors and sorts by its first violating site. One violation matched
+by two rules is one finding: it cites the rule whose wording names the
+violation more narrowly and names the other rule in one clause, so the
+reader sees the choice and the rules' author sees the overlap. One
+location with two distinct violations yields two findings. `findings:`
+counts therefore mean: the number of (violation class, file-or-project)
+pairs to fix.
 
 Files with no findings and empty severity subsections are omitted. A
 zero-findings run still writes the document.

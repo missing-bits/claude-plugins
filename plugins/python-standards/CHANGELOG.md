@@ -2,6 +2,12 @@
 
 Released versions of this plugin, newest first.
 
+## 0.6.0 — 2026-12-03
+
+- `python-code-review` counts one violation matched by two rules as one
+  finding: it cites the narrower rule and names the other in one
+  clause, following the working-process review-reports contract.
+
 ## 0.5.0 — 2026-11-13
 
 - Agent cards forbid reading a credential's value or writing one into a

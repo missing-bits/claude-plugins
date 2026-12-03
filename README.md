@@ -20,6 +20,8 @@ Marketplace of [Claude Code](https://code.claude.com) plugins by Missing Bits.
 | `python-standards` | [README](plugins/python-standards/README.md) | Python coding standards for uv + ruff + pytest + pyright: area skills, code-review stack, plan-review checklist, distributed toolchain rule |
 | `salesforce-standards` | [README](plugins/salesforce-standards/README.md) | Salesforce coding standards for the sf CLI toolchain: area skills (Apex, Apex triggers, LWC, Flow, data/security model, legacy UI), code-review stack, plan-review checklist, distributed toolchain rule |
 | `project-memory` | [README](plugins/project-memory/README.md) | In-repo project memory: committed Team memory (`docs/memory/`) and per-user Private memory (`.claude/memory/`), with `memory-review-session`, `migrate-memory`, and `redirect-memory` skills, distributed as a Rules payload |
+| `tooling-standards` | [README](https://github.com/missing-bits/tooling-standards#readme) | Standards for working with developer tools |
+| `elixir-standards` | [README](https://github.com/missing-bits/elixir-standards#readme) | Elixir coding standards for the Mix + ExUnit + Ecto + Phoenix toolchain |
 
 ## License
 

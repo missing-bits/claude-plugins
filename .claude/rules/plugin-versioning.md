@@ -42,11 +42,13 @@ paths:
   without a bump.
 - `<n>` separates the successive dogfood releases of successive topics,
   and `develop` owns it: `n` is one above the highest `-dev.<n>.` the
-  plugin carries in develop's history, and the increment happens as a
-  topic merges. A topic takes the number optimistically when it starts
-  dogfooding and re-takes it at merge if develop moved meanwhile, which
-  is what makes two parallel topics safe — they may hold the same
-  number while unmerged, and the merge order settles it. Deriving the
+  plugin carries in develop's history. Topics merge into `develop` by
+  fast-forward, so no merge commit exists to carry the number: the
+  topic sets it in its last commit before the fast-forward. A topic
+  takes the number optimistically when it starts dogfooding and, if
+  develop moved meanwhile, re-takes it in that last commit, which is
+  what makes two parallel topics safe — they may hold the same number
+  while unmerged, and the merge order settles it. Deriving the
   counter from develop rather than from a topic is what gives it an
   owner; a counter nobody owns walks backwards.
   On a version-line merge conflict between parallel topics, the merging

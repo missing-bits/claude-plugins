@@ -2,6 +2,13 @@
 
 Released versions of this plugin, newest first.
 
+## 0.21.0 — 2026-12-03
+
+- The review-reports contract counts one violation matched by two
+  rules as one finding: it cites the narrower rule and names the other
+  in one clause. Two distinct violations at one location still yield
+  two findings.
+
 ## 0.20.0 — 2026-11-17
 
 - The settings loader resolves all keys in one awk pass: faster session
