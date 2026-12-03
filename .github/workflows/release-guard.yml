@@ -4,15 +4,27 @@
 #   2. every plugin changed since master carries a version bump;
 #   3. a bumped plugin's changelog names that version at its top;
 #   4. no Unreleased section survives the release.
+# Reusable: a repo holding one plugin at its root calls it with `plugins: ./`.
 name: release-guard
 
 on:
   pull_request:
     branches: [master]
+  workflow_call:
+    inputs:
+      plugins:
+        description: Glob of plugin directories, each ending in a slash
+        type: string
+        required: true
+
+permissions:
+  contents: read
 
 jobs:
   release-guard:
     runs-on: ubuntu-latest
+    env:
+      PLUGINS: ${{ inputs.plugins || 'plugins/*/' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,7 +33,8 @@ jobs:
       - name: No prerelease versions reach master
         run: |
           fail=0
-          for m in plugins/*/.claude-plugin/plugin.json; do
+          for d in $PLUGINS; do
+            m="${d}.claude-plugin/plugin.json"
             v=$(jq -r .version "$m")
             case "$v" in
               *-*)
@@ -36,9 +49,9 @@ jobs:
         run: |
           base="origin/${{ github.base_ref }}"
           fail=0
-          for d in plugins/*/; do
-            name=$(basename "$d")
+          for d in $PLUGINS; do
             manifest="${d}.claude-plugin/plugin.json"
+            name=$(jq -r .name "$manifest")
             head_v=$(jq -r .version "$manifest")
             base_v=$(git show "$base:$manifest" 2>/dev/null | jq -r .version || echo "<absent>")
             if [ "$base_v" = "$head_v" ]; then continue; fi
@@ -60,7 +73,8 @@ jobs:
       - name: No Unreleased section reaches master
         run: |
           fail=0
-          for f in plugins/*/CHANGELOG.md; do
+          for d in $PLUGINS; do
+            f="${d}CHANGELOG.md"
             [ -f "$f" ] || continue
             if grep -q '^## Unreleased' "$f"; then
               echo "::error file=$f::rename the Unreleased heading to the minted version before releasing"
@@ -73,10 +87,11 @@ jobs:
         run: |
           base="origin/${{ github.base_ref }}"
           fail=0
-          for d in plugins/*/; do
-            name=$(basename "$d")
+          for d in $PLUGINS; do
             manifest="${d}.claude-plugin/plugin.json"
-            if ! git diff --quiet "$base"...HEAD -- "$d"; then
+            name=$(jq -r .name "$manifest")
+            # CI files are not plugin content, even where the plugin is the repo root.
+            if ! git diff --quiet "$base"...HEAD -- "$d" ':(exclude).github'; then
               base_v=$(git show "$base:$manifest" 2>/dev/null | jq -r .version || echo "<absent>")
               head_v=$(jq -r .version "$manifest")
               if [ "$base_v" = "$head_v" ]; then
