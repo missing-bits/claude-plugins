@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.7.0 — 2026-12-03
 
 - `salesforce-code-review` counts one violation matched by two rules as
   one finding: it cites the narrower rule and names the other in one
