@@ -1,7 +1,7 @@
 ---
 ticket: none
 date: 2026-12-07
-status: approved
+status: implemented
 spec: ../specs/2026-12-07-review-loop-gaps-spec.md
 adversary: concerns (resolved 2026-12-07)
 branch: feature/review-loop-gaps

@@ -1,7 +1,7 @@
 ---
 ticket: none
 date: 2026-12-07
-status: approved
+status: implemented
 decisions: registered
 architect: concerns (resolved 2026-12-07)
 revises: ./2026-11-17-document-check-spec.md
