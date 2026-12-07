@@ -4,6 +4,8 @@ Released versions of this plugin, newest first.
 
 ## Unreleased
 
+- The `review-loop` references drop the arguments and history behind
+  their rules, about a fifth of their words. The rules are unchanged.
 - `wp-document-check` gains a fourth check, `ledger`: an `open` line
   under `## Review rounds` is a hit, disposed by triaging the line.
 - The review loop's gaps close: where a fix from implementation or from
