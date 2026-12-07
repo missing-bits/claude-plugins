@@ -121,7 +121,9 @@ base: master        # optional: branch the topic branch was cut from
   `sed '1,/^---$/d' <file> | shasum | cut -c1-7`
   — `shasum` rather than `sha1sum` because stock macOS ships only the
   former, and the two produce identical digests, so a GNU-only environment
-  may substitute `sha1sum` without changing a recorded hash. The field
+  may substitute `sha1sum` without changing a recorded hash. Where a
+  formatter or hook rewrites documents, run it before computing the
+  hash. The field
   carries no verdict: it answers whether the document was checked after
   its last edit, and that answer is a comparison rather than a clock. A
   recomputed hash differing from the stamped one means unaudited, same-day

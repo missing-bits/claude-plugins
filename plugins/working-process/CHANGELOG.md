@@ -2,6 +2,16 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- `wp-document-check` gains a fourth check, `ledger`: an `open` line
+  under `## Review rounds` is a hit, disposed by triaging the line.
+- The review loop's gaps close: where a fix from implementation or from
+  another review is recorded, what a per-round commit names, when a
+  formatter runs, what an audit overtaken by an edit is worth, when
+  pasted advice is a ruling, and how a dispatch record is headed and
+  named.
+
 ## 0.21.0 — 2026-12-03
 
 - The review-reports contract counts one violation matched by two

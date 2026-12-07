@@ -39,13 +39,15 @@ available:
   `jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_use" and .name=="SubagentHandback") | .input.message' <transcript>`.
   Where that prints nothing, the agent's final assistant text is the
   report; where no transcript is readable, the record says it was
-  copied from the relay. It goes under a header of the date,
-  the agent, the model self-report, the subject, and — where a
-  document was reviewed — its size, `size: <lines>`: the body's line
-  count without the `## Review rounds` section, from
+  copied from the relay. It goes under a header of plain lines,
+  not a `---` block, with the keys `date:`, `agent:`, `model:`,
+  `subject:` and — where a document was reviewed — `size: <lines>`.
+  `model:` carries the transcript's model, the self-report in
+  parentheses where they differ. `size:` is the body's line count
+  without the `## Review rounds` section, from
   `sed '1,/^---$/d' <file> | awk '/^## Review rounds/{s=1;next} /^## /{s=0} !s' | wc -l`,
-  or with the `sed` stage dropped for a document without frontmatter —
-  with no frontmatter and no `ticket`, since the record is evidence rather
+  or with the `sed` stage dropped for a document without frontmatter.
+  The header carries no `ticket`, since the record is evidence rather
   than a process artefact. It goes to `.claude/working-process/` at
   the repo root (`git rev-parse --show-toplevel`). A record survives
   compaction, the session's end and a branch switch, and no more; that
@@ -73,8 +75,10 @@ available:
   dispatch that reviews no document takes its subject as the stem,
   kebab-cased and capped at sixty characters, and the timestamp shape,
   having no ledger to draw an ordinal from; an `architect` dispatch on
-  a bare question is one such, and the test is whether a document
-  exists rather than which agent ran. Where a round-ordinal name is
+  a bare question is one such, and the
+  test is the file rather than the agent: a dispatch with no document,
+  or on a file without a frontmatter `status:` field, takes the
+  timestamp shape. Where a round-ordinal name is
   already taken, the new file appends the timestamp to it —
   `<agent>-round-<N>-<date>-<HH-MM-SS>.md` — which settles the
   superseded round two sessions can produce on one ordinal without
@@ -168,7 +172,7 @@ verdict dispatch, ask once whether the loop may run autonomously — yes
 question, and honour the answer for the rest of the Claude Code session
 without asking again. The same question carries a second clause wherever
 the per-round commits defined under *Per-round commits on a document branch* below are available: whether the loop
-may commit the reviewed document once per round. One question, two
+may commit the documents a round changed, once per round. One question, two
 answers, asked once. Each clause has a settings key, `review.autonomy`
 and `review.per-round-commit`, read as the process-settings rule says:
 a set key answers its clause unasked, and only an unset clause is
@@ -300,7 +304,7 @@ two steps. First the session runs the Document checks itself, from the
 repository root: `wp-document-check <document>` and, on a plan or a
 design spec, `wp-decision-coverage <document>`. Each finishes in
 seconds, so the session disposes of their hits — fixed, dismissed, or,
-for a coverage hit, held — and re-runs them until none prints an
+for a coverage hit, held, and an `open` ledger line is triaged — and re-runs them until none prints an
 undisposed hit. These re-runs are unbounded and spend none of the
 episode's re-dispatches. Then, when the `propagation-auditor` agent is
 available, the session dispatches the audit over the document, with
@@ -310,12 +314,17 @@ first, since a fix wave can break what they check. The gate passes once
 every hit from either side is disposed, and the relay reports the
 scripts' dispositions, their summary lines (the `document-check:` and
 `decision-coverage:` lines, so the not-checked counts reach the
-developer) and the auditor's hits together. Without the
+developer) and the auditor's hits together. An audit whose document
+changed during the run does not pass the gate: its report is discarded
+unwritten, and the gate runs again without spending one of the episode's
+re-dispatches. Without the
 agent installed the scripts are the gate, and the gate lines and the
-held batch apply to their hits unchanged. A hit's fix is licensed by its
+held batch apply to their hits as above. A hit's fix is licensed by its
 own derivation — a recounted counter and an enumerated missed call site
-decide themselves — so hits never wait for the developer, with one named
-exception, for coverage hits alone.
+decide themselves — so a hit waits for the developer in one named
+exception, for coverage hits. The `ledger` check's hit on an `open`
+line is outside that license: it is disposed by triaging the line under
+*The review loop*, and takes no gate line.
 
 The two coverage hits — a registered decision no task cites, and a task
 lacking its `**Realizes:**` line — are triaged by license. Where a task
@@ -329,7 +338,8 @@ decision, not the gap, which is already established. Any other hit of
 the coverage duty is fixed where its derivation settles the fix and held
 where it does not, as when breaking a `replaced by` cycle means choosing
 which entry stands. No other hit, from a script or the auditor, is
-ever held.
+ever held as a hit; an `open` line's triage may end in `held`, as any
+finding's does.
 
 A held hit ends its gate episode and blocks the dispatch the gate
 guards, as a held finding blocks a fresh round, and the session puts its
@@ -375,7 +385,7 @@ the developer reads the dismissal and keeps their standing veto over it.
 The written line is what makes the gate terminate: a dismissed hit
 recurs on every re-dispatch, so a gate waiting on a hitless audit would
 wait forever, and a dismissal nobody wrote down would be re-derived
-from nothing every round. Both dispositions take the gate lines `LEDGER.md` defines.
+from nothing every round. Both dispositions take the gate lines `LEDGER.md` defines. The `open`-line hit above is the one that takes none.
 
 Two re-dispatches bound one gate episode — the run before a single
 dispatch, never the document's lifetime, so every round gets its own
@@ -610,12 +620,14 @@ given or withheld, and the clause is not asked; unset, it is asked as *The revie
 
 One shape of the sooner commit the lifecycle rule leaves to the developer has a convention, because practice kept
 reaching for it: **per-round commits on a document branch.** When the
-developer authorizes it, the loop commits the reviewed document once per
+developer authorizes it, the loop commits the documents a round changed, once per
 round, as the round's last act. That boundary matches the ledger's own
 unit — a round mutates the document several times (the stamp, the
 triage, the fix wave, any gate episodes), and one commit after the wave
 records what the round found together with what the session did about
-it.
+it. The commit names as its pathspec
+every document the round changed. Where the commit holds anything else,
+the session reports it and changes nothing.
 
 The commits go to a local branch named `<topic>.docs`, never to the
 topic branch itself. Git refuses a ref nested under an existing branch,
