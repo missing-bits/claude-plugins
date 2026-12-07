@@ -64,8 +64,8 @@ the integrity audit itself.
   verification commands, and checks the table-relation names
   `wp-document-check` leaves not checked. The dispatcher runs
   `wp-document-check` and `wp-decision-coverage` first and disposes of
-  their hits, so decision coverage and the table relations a parse
-  settles are no longer the auditor's, and nothing from the scripts
+  their hits, so decision coverage, the table relations a parse
+  settles and `open` Disposition lines are not the auditor's, and nothing from the scripts
   reaches its brief. Its unit is the hit: located,
   binary, and carrying the derivation that produced it. A clean report
   ends in `CLEAN`. It grades
@@ -116,8 +116,8 @@ the integrity audit itself.
   not show its step did anything.
 - **`wp-document-check` command** — the Document checks the propagation
   gate runs before the auditor: internal references and citations on a
-  design spec, a technical design or a plan, and table closure on a
-  technical design. It prints its hits, then one `document-check:`
+  design spec, a technical design or a plan, table closure on a
+  technical design, and undisposed `open` lines in the disposition ledger. It prints its hits, then one `document-check:`
   summary line per check, and counts what it cannot settle as not
   checked.
 - **`wp-decision-coverage` command** — derives a plan's decision

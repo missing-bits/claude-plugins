@@ -4,8 +4,8 @@
 Usage: document-check.py <document>
 
 Output goes to stdout: every hit, one line each
-(`<file:line> — <claim> — check: <check>`), then three summary lines in
-the order `references`, `citations`, `table-closure`. Exit 0 whenever the
+(`<file:line> — <claim> — check: <check>`), then four summary lines in
+the order `references`, `citations`, `table-closure`, `ledger`. Exit 0 whenever the
 checks ran, hits or not; 1 when the document cannot be read; 2 on a usage
 error. A hit is reported only where the parse settles the defect without
 judgment; every form the script cannot settle is counted as not checked.
@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CHECKS = ("references", "citations", "table-closure")
+CHECKS = ("references", "citations", "table-closure", "ledger")
 FIELD_RE = re.compile(r"^([A-Za-z_][\w-]*):\s*(.*?)\s*$")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 NUMBER_RE = re.compile(r"^\d+(?:\.\d+)*\.?\s+")
@@ -153,6 +153,24 @@ def _last_round_only(kept: list[tuple[int, str]]) -> list[tuple[int, str]]:
         return kept
     start = max(i for i, (_, t) in enumerate(kept[:last]) if re.match(r"^## Review rounds\s*$", t))
     return kept[:start + 1] + kept[last + 1:]
+
+
+def check_ledger(text: str, report: Report) -> None:
+    """Every `## Review rounds` line, all rounds: `body_lines` drops the earlier ones."""
+    lines = text.splitlines()
+    _, start = frontmatter(lines)
+    in_fence = in_section = False
+    for number, line in enumerate(lines[start:], start + 1):
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        elif in_fence:
+            continue
+        elif line.startswith("## "):
+            in_section = bool(re.match(r"## Review rounds\s*$", line))
+        elif in_section and re.match(r"- (open|held|fixed|declined|resolved) ", line):
+            report.checked("ledger")
+            if line.startswith("- open —"):
+                report.hit(number, "`open` ledger line is undisposed", "ledger")
 
 
 def heading_key(text: str) -> str:
@@ -488,6 +506,7 @@ def main(argv: list[str]) -> int:
     if kind == "technical-design":
         rule = Path(__file__).resolve().parent.parent / "rules" / "technical-design.md"
         check_tables(display, body, report, declared_relations(str(rule)))
+    check_ledger(text, report)
     for line in report.lines():
         print(line)
     return 0
