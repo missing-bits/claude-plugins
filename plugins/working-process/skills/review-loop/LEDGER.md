@@ -139,7 +139,8 @@ plan whose gate held the hit, and that plan's terminal gate line names
 the heading and the line under it.
 
 One exception holds under a `fix from` heading alone: a line no reviewer
-graded omits the bracket whichever of the three authorizers it carries.
+graded omits the severity bracket whichever of the three authorizers it
+carries, where elsewhere only a `ruling:` line may.
 
 Payload costs nothing structurally. An Unfinished-work command under the
 list's default scope guard is held to the frontmatter block, so no body
@@ -282,8 +283,8 @@ does not, since a gate episode and the round it precedes commonly share
 one. A gate still never mints a heading of its own, on the separate
 ground that the round heading's grammar is closed and a gate is not a
 round. The fix heading above is no counter-example: a gate's lines can
-wait for the round that is coming, while a fix landing on a document
-whose loop closed at `LGTM` waits for nothing. Writing at gate
+wait for the round that is coming, while a fix landing on a document with
+no open loop waits for nothing. Writing at gate
 time is what the lines are for: a dismissal must exist while the episode
 is still re-dispatching, or the gate cannot terminate, and the next
 diff-scoped brief is composed before its own round is stamped. A gate

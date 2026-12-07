@@ -303,8 +303,9 @@ wave, before the next round; and before an integrity audit. It runs in
 two steps. First the session runs the Document checks itself, from the
 repository root: `wp-document-check <document>` and, on a plan or a
 design spec, `wp-decision-coverage <document>`. Each finishes in
-seconds, so the session disposes of their hits — fixed, dismissed, or,
-for a coverage hit, held, and an `open` ledger line is triaged — and re-runs them until none prints an
+seconds, so the session disposes of their hits — fixing or dismissing each, holding
+a coverage hit that needs a decision, triaging an `open` ledger line —
+and re-runs them until none prints an
 undisposed hit. These re-runs are unbounded and spend none of the
 episode's re-dispatches. Then, when the `propagation-auditor` agent is
 available, the session dispatches the audit over the document, with
