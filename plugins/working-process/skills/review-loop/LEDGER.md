@@ -105,7 +105,9 @@ possibly differently, so the developer answers a question that silently
 changed. `counter:` and `deviation:` are conditional, written whenever
 their condition holds.
 
-Every terminal line carries exactly one authorizer.
+Every terminal line carries exactly one authorizer. Advice the developer
+pastes in from elsewhere is a `ruling:` only when the developer's own
+words adopt it.
 
 A fix one review licenses can land in a document other than the
 reviewed one — a plan review's finding whose `origin` names a judged
@@ -116,14 +118,13 @@ the heading the line sits under: one authorizer, two documents, two
 lines, and the invariant above holds on each. The pointer needs no
 clause of its own — `<what changed>` already belongs to the `fixed`
 line's shape, so the clause table stays closed. In the changed
-document the line goes under its latest round heading, or with the
-body note the resolution annotation the spec-plan-lifecycle rule already owes, where that
-document is stamped and no fresh round ran. A document whose loop
-closed at `LGTM` has neither — the annotation is defined for `concerns`
-and for a `blocking` verdict closed by adjudication, never for `LGTM` —
-so the fix opens a heading of its own:
+document the line goes under its latest round heading while that
+document's loop is open, and otherwise — a document with no round
+heading included — under a heading of its own. The same placement holds
+for every fix that lands outside a review of the changed document, one
+from an implementation step or a spike included:
 
-    ### <ISO date> — fix from <path of the reviewing document>
+    ### <ISO date> — fix from <path of the reviewing document, or a short name of the implementation step or spike>
 
 It carries no ordinal and no verdict, which keeps it out of the round
 cap's derivation and out of the Unfinished-work commands that anchor a
@@ -135,10 +136,10 @@ written is expected and owes no new audit. The same heading serves a
 register edit that a plan's held gate line licensed, on a design spec
 whose loop has closed at whatever verdict: the heading then names the
 plan whose gate held the hit, and that plan's terminal gate line names
-the heading and the line under it. Unlike a review-licensed fix, such an
-edit never joins a resolution note, even on a `concerns (resolved)`
-spec: that note records what resolved the verdict, and this edit
-resolves none.
+the heading and the line under it.
+
+One exception holds under a `fix from` heading alone: a line no reviewer
+graded omits the bracket whichever of the three authorizers it carries.
 
 Payload costs nothing structurally. An Unfinished-work command under the
 list's default scope guard is held to the frontmatter block, so no body
@@ -149,7 +150,7 @@ to every published command, and where it runs long it belongs in
 indented sub-bullets rather than in a longer line.
 
 Two additions extend those shapes, and nothing else does: the
-annotation here, and the cross-document fix heading above. A
+annotation here, and the `fix from` heading above. A
 diff-scoped `LGTM` heading gains `, debt discharged <date>` once the
 chain debt it carries is discharged, and its presence defeats the
 consumption gate's re-ask, as `, waived <date>` defeats the re-review
@@ -237,8 +238,13 @@ own derivation. A line for a hit a script raised carries the caption
 `(document-check)` or `(decision-coverage)`, a label for the human
 reader; no command parses it.
 
+One hit takes no gate line: the Document check's hit on an `open`
+Disposition line. The dispatcher disposes of it by triaging that line
+under the review loop's rules; the hit licenses nothing, and the
+rewritten line is its record.
+
 A coverage hit from `wp-decision-coverage` whose fix needs a decision
-no derivation settles is held for the developer — the one exception `PROCEDURE.md` makes to hits never waiting. It takes a third shape, rewritten in place
+no derivation settles is held for the developer — the exception `PROCEDURE.md` makes to a gate hit never waiting. It takes a third shape, rewritten in place
 to one of three terminal shapes, so its state always has one home:
 
     - hit held <date> — <the hit's claim>; question: <the missing decision>; options: <the options, with the session's recommendation>
