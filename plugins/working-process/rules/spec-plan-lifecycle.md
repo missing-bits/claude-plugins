@@ -11,6 +11,11 @@ paths:
 Design specs live in `docs/specs/`, technical designs in
 `docs/technical-designs/`, plans in `docs/plans/`.
 
+In a repository with code, a design spec names parts and their
+responsibilities. Where a part sits, the shape of its contract, where
+its state lives and how it handles failure belong in the technical
+design; where none is written, the spec may carry them.
+
 A new document is named `<prefix>-<topic>-<class>.md`. The prefix is
 the ticket key when the document has a ticket: `ticket-<n>` for a
 numeric key (`ticket-42`), otherwise the key in the case the project's

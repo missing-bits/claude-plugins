@@ -4,6 +4,8 @@ Released versions of this plugin, newest first.
 
 ## Unreleased
 
+- The lifecycle rule, which loads with a design spec, says what the
+  spec names and what belongs in the technical design.
 - A verdict dispatch record carries the propagation gate's summary
   lines; every integrity audit's brief confirms its preconditions; the
   review loop never bypasses a hook; a consultation goes to both
