@@ -676,6 +676,27 @@ class LoaderTest(unittest.TestCase):
         self.assertEqual((d2 / "settings.md").read_bytes(), expected.encode("utf-8"))
 
     # 25. Replace.
+    def test_set_crlf_file_gets_crlf_lines(self) -> None:
+        self.git_init()
+        d = self.settings(self.root)
+        (d / "settings.md").write_bytes(b"# s\r\n\r\ndir.default: tracked\r\n")
+        for value in ("squash", "fast-forward"):  # insert, then replace
+            self.assertEqual(self.run_loader(self.root, "--set", "docs-branch.merge", value).code, 0)
+            data = (d / "settings.md").read_bytes()
+            self.assertEqual(data.count(b"\n"), data.count(b"\r\n"), data)
+        self.assertEqual(data.count(b"\r\n\r\n"), 2, data)  # no second blank before the insert
+
+    def test_set_crlf_duplicate_takes_its_question(self) -> None:
+        self.git_init()
+        path = self.root / ".working-process" / "settings.md"
+        self.run_loader(self.root, "--set", "dir.default", "tracked")
+        block = path.read_bytes().split(b"\n\n", 1)[1]
+        path.write_bytes((path.read_bytes() + b"\n" + block).replace(b"\n", b"\r\n"))
+        self.assertEqual(self.run_loader(self.root, "--set", "dir.default", "ignored").code, 0)
+        data = path.read_bytes()
+        self.assertEqual(data.count(b"Which mode"), 1, data)
+        self.assertEqual(data.count(b"\n"), data.count(b"\r\n"), data)
+
     def test_set_replace(self) -> None:
         self.git_init()
         text = f"intro\n\n{self.QUESTION}\nreview.autonomy: yes\n\nconsult.personas: no\n"
@@ -695,7 +716,7 @@ class LoaderTest(unittest.TestCase):
         self.assertEqual(res2.code, 0)
         self.assertEqual(
             (d2 / "settings.local.md").read_bytes(),
-            b"intro\r\nreview.autonomy: no\nconsult.personas: no\r\n",
+            b"intro\r\nreview.autonomy: no\r\nconsult.personas: no\r\n",
         )
 
     # 26. Unchanged.

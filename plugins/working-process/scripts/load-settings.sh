@@ -283,14 +283,15 @@ AWK_PROG='
 # (1 if the destination file existed before this call, 0 if it did
 # not — an existing empty file gets no title, only an absent file
 # does), question (the key's question: text, compared exactly), kv
-# (the "<key>: <value>" line to write, LF-terminated by print), title
+# (the "<key>: <value>" line to write), title
 # (the file's title line, insert mode on an absent file only).
 #
 # Content goes to stdout, one line at a time via plain print — every
 # line, kept or new, gains exactly one trailing LF this way, which is
 # the "a last line lacking a final newline gains one" normalization
 # for free. A kept line's own text (CRLF included) is reproduced
-# verbatim; only the lines this script adds are new bytes. Removed
+# verbatim; only the lines this script adds are new bytes, and they end
+# in CRLF where any line of the file does. Removed
 # records are reported to stderr as "remove\t<n>\t<line text>", in
 # ascending file-line order, so a caller reading only stdout never
 # sees them and a caller reading only stderr gets the report alone.
@@ -301,22 +302,23 @@ PLAN_PROG='
     m = split(skip_csv, sk, ",")
     for (i = 1; i <= m; i++) if (sk[i] != "") skip[sk[i] + 0] = 1
   }
-  { n++; lines[n] = $0 }
+  { n++; lines[n] = $0; if ($0 ~ /\r$/) eol = "\r" }
+  function bare(s) { sub(/\r$/, "", s); return s }
   END {
     total = n
     for (i = 1; i <= total; i++) {
-      if ((i in skip) && i > 1 && lines[i - 1] == question) skip[i - 1] = 1
+      if ((i in skip) && i > 1 && bare(lines[i - 1]) == question) skip[i - 1] = 1
     }
     if (mode == "insert") {
       for (i = 1; i <= total; i++) print lines[i]
       if (existed == 0) {
         print title
         print ""
-      } else if (total > 0 && lines[total] != "") {
-        print ""
+      } else if (total > 0 && bare(lines[total]) != "") {
+        print eol
       }
-      print question
-      print kv
+      print question eol
+      print kv eol
     } else {
       for (i = 1; i <= total; i++) {
         if (i in skip) {
@@ -324,7 +326,7 @@ PLAN_PROG='
           continue
         }
         if (i == first_nr + 0) {
-          print kv
+          print kv eol
         } else {
           print lines[i]
         }
