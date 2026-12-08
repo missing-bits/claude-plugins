@@ -508,6 +508,8 @@ binary, never graded. Graded problems are Findings and belong to review
 rounds. The two kinds part company over disposition: a propagation-gate
 hit, the auditor's or a Document check's, is confirmed or dismissed by
 the dispatcher and the outcome is written as a gate line,
+save that the Document check's hit on an `open` Disposition line is
+disposed by triaging that line, and writes no gate line,
 while an Unfinished-work hit has no dismissal at all — its only
 disposition is ceasing to match, when the state the command anchors is
 rewritten or annotated closed. A confirmed hit of the coverage duty
@@ -533,7 +535,8 @@ _Avoid_: no-op check, dead check
 **Document check**:
 One of the deterministic checks `wp-document-check` runs over a design
 spec, a technical design or a plan — internal references and
-citations on all three, table closure on a technical design alone. It returns Hits,
+citations on all three, table closure on a technical design alone, and `open`
+Disposition lines on all three. It returns Hits,
 never Findings, and reports what it could not settle as not checked. It
 belongs to the gate, not to the plan: a Verification check is the
 plan's own and runs at execution.
@@ -666,8 +669,9 @@ _Avoid_: report back, forward (as the term)
 **Dispatch record**:
 The file a dispatcher writes before relaying a background agent's
 result — one dispatch, one file, holding what the agent returned
-verbatim under a header of date, agent, model self-report, subject and
-size, where a document was reviewed. Kept per
+verbatim under a header of date, agent, model self-report, subject and,
+where a document was reviewed, size and the propagation gate's summary
+lines. Kept per
 subject under `.claude/working-process/<stem>/`, git-ignored, and NOT a
 Process directory — a per-checkout store under the `.claude/` config
 namespace, as Private memory is a per-user one. It survives compaction,

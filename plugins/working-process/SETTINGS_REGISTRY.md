@@ -128,7 +128,7 @@ scope: personal
 values: yes | no
 default: unset
 read-by: working-process/skills/review-loop/PROCEDURE.md
-question: May the review loop commit the reviewed document once per round?
+question: May the review loop commit the documents a round changed, once per round?
 
 ## ticket.root
 

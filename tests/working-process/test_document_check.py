@@ -147,6 +147,31 @@ class DocumentCheck(unittest.TestCase):
         none = self.spec(head + wrong, rel="docs/specs/c.md")
         self.assertEqual(len(self.hits(self.run_check(none))), 1)
 
+    LEDGER = (
+        "## Notes\n\n- open — outside the section\n\n## Review rounds\n\n"
+        "### Round 1\n\n- open — [Minor] old\n  - open — indented\n\n"
+        "```\n- open — fenced\n```\n\n"
+        "### Round 2\n\n- held — [Minor] a\n- fixed — [Minor] b\n- resolved 2026-01-01 — [minor] c\n"
+        "\n## After\n\n- open — outside again\n"
+    )
+
+    def test_open_ledger_line_in_a_plan_is_hit(self):
+        p = self.write("docs/plans/p.md", "---\nspec: s.md\n---\n\n## Review rounds\n\n- open — x\n")
+        self.assertEqual(len(self.hits(self.run_check(p))), 1)
+
+    def test_open_ledger_line_in_any_round_is_hit(self):
+        for newline in ("\n", "\r\n"):
+            r = self.run_check(self.spec(self.LEDGER, newline=newline))
+            self.assertEqual(len(self.hits(r)), 1, r.stdout)
+            self.assertIn(":13 ", self.hits(r)[0])
+            self.assertTrue(self.hits(r)[0].endswith("check: ledger"))
+            self.assertEqual(self.summary(r, "ledger"), "document-check: ledger 4 checked, 0 not checked")
+
+    def test_ledger_check_without_a_section(self):
+        r = self.run_check(self.spec("- open — a list item\n"))
+        self.assertEqual(self.hits(r), [])
+        self.assertEqual(self.summary(r, "ledger"), "document-check: ledger 0 checked, 0 not checked")
+
     def test_fenced_block_ignored(self):
         p = self.spec("## Gamma\n\n```\nSee *Gamma* below.\n```\n")
         r = self.run_check(p)
@@ -161,7 +186,7 @@ class DocumentCheck(unittest.TestCase):
     def test_no_frontmatter_and_unclosed_frontmatter(self):
         r = self.run_check(self.write("docs/specs/n.md", "Plain.\n"))
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(len([l for l in r.stdout.splitlines() if l.startswith("document-check:")]), 3)
+        self.assertEqual(len([l for l in r.stdout.splitlines() if l.startswith("document-check:")]), 4)
         r = self.run_check(self.write("docs/specs/u.md", "---\n## Gamma\n\nSee *Gamma* below.\n"))
         self.assertEqual(len(self.hits(r)), 1, r.stdout)
         self.assertIn(":4 ", self.hits(r)[0])
@@ -227,8 +252,8 @@ class DocumentCheck(unittest.TestCase):
 
     def test_summary_lines_shape(self):
         r = self.run_check(self.spec("## Gamma\n\nSee *Gamma* below.\n"))
-        tail = r.stdout.splitlines()[-3:]
-        for line, name in zip(tail, ["references", "citations", "table-closure"]):
+        tail = r.stdout.splitlines()[-4:]
+        for line, name in zip(tail, ["references", "citations", "table-closure", "ledger"]):
             self.assertRegex(line, rf"^document-check: {name} ")
         self.assertIn("table-closure not applicable", tail[2])
 

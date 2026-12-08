@@ -131,7 +131,7 @@ class Launcher(unittest.TestCase):
             f.write("---\ntitle: t\n---\n\n## Gamma\n")
         r = self.run_launcher(spec, launcher=str(BIN / "wp-document-check"))
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(sum(l.startswith("document-check:") for l in r.stdout.splitlines()), 3, r.stdout)
+        self.assertEqual(sum(l.startswith("document-check:") for l in r.stdout.splitlines()), 4, r.stdout)
 
 
 if __name__ == "__main__":

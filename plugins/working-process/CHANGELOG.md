@@ -2,6 +2,26 @@
 
 Released versions of this plugin, newest first.
 
+## 0.22.0 — 2026-12-08
+
+- The lifecycle rule, which loads with a design spec, says what the
+  spec names and what belongs in the technical design.
+- A verdict dispatch record carries the propagation gate's summary
+  lines; every integrity audit's brief confirms its preconditions; the
+  review loop never bypasses a hook; a consultation goes to both
+  personas only on boundaries, contracts and state; skipping a technical
+  design and adjudicating a `blocking` verdict stay the developer's; the
+  settings loader keeps CRLF line endings.
+- The `review-loop` references drop the arguments and history behind
+  their rules, about a fifth of their words. The rules are unchanged.
+- `wp-document-check` gains a fourth check, `ledger`: an `open` line
+  under `## Review rounds` is a hit, disposed by triaging the line.
+- The review loop's gaps close: where a fix from implementation or from
+  another review is recorded, what a per-round commit names, when a
+  formatter runs, what an audit overtaken by an edit is worth, when
+  pasted advice is a ruling, and how a dispatch record is headed and
+  named.
+
 ## 0.21.0 — 2026-12-03
 
 - The review-reports contract counts one violation matched by two

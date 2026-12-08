@@ -91,9 +91,10 @@ disables its suggestion — never the work itself.
    design. A session may propose writing the declaration and never
    writes it unasked: the offer's answers include "yes, and record",
    which writes `on`, and "no, and record", which writes `off`, through
-   the loader's `--set` where a settings block names the loader. A
-   change may skip the document when it
-   sits inside boundaries and contracts already settled and leaves the
+   the loader's `--set` where a settings block names the loader.
+   Skipping the document is the developer's answer to the offer, never
+   the session's; the session may say a change can skip it when it sits
+   inside boundaries and contracts already settled and leaves the
    implementer no new responsibility split, placement, or ownership of
    state.
 
@@ -212,6 +213,11 @@ spec-plan-lifecycle rule, when installed.
 | `cheapest` | the cheapest available family |
 | `mid` | the family one below the most capable |
 | `most-capable` | the most capable available |
+
+When a consultation is dispatched, both personas take a question about
+boundaries, contracts or state, and one of them takes any other — the
+architect for shape, the system designer for mechanics. A question of
+that other kind may go to the developer instead.
 
 Dispatching a consultation, when the consult agents are available: one
 dispatch, briefed once. The briefing names the subject and where it
