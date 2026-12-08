@@ -1,7 +1,7 @@
 ---
 ticket: none
 date: 2026-12-08
-status: approved
+status: implemented
 decisions: registered
 branch: feature/process-errata
 base: develop

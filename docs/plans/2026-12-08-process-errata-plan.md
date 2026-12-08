@@ -1,7 +1,7 @@
 ---
 ticket: none
 date: 2026-12-08
-status: approved
+status: implemented
 spec: ../specs/2026-12-08-process-errata-spec.md
 branch: feature/process-errata
 base: develop
