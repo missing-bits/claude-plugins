@@ -214,10 +214,10 @@ spec-plan-lifecycle rule, when installed.
 | `mid` | the family one below the most capable |
 | `most-capable` | the most capable available |
 
-Both personas are consulted where the question concerns boundaries,
-contracts or state. Any other question goes to one of them — the
-architect for shape, the system designer for mechanics — or to the
-developer.
+When a consultation is dispatched, both personas take a question about
+boundaries, contracts or state, and one of them takes any other — the
+architect for shape, the system designer for mechanics. A question of
+that other kind may go to the developer instead.
 
 Dispatching a consultation, when the consult agents are available: one
 dispatch, briefed once. The briefing names the subject and where it
