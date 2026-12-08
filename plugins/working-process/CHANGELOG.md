@@ -4,6 +4,12 @@ Released versions of this plugin, newest first.
 
 ## Unreleased
 
+- A verdict dispatch record carries the propagation gate's summary
+  lines; every integrity audit's brief confirms its preconditions; the
+  review loop never bypasses a hook; a consultation goes to both
+  personas only on boundaries, contracts and state; skipping a technical
+  design and adjudicating a `blocking` verdict stay the developer's; the
+  settings loader keeps CRLF line endings.
 - The `review-loop` references drop the arguments and history behind
   their rules, about a fifth of their words. The rules are unchanged.
 - `wp-document-check` gains a fourth check, `ledger`: an `open` line
