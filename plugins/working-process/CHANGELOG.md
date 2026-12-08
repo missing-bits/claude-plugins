@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.22.0 — 2026-12-08
 
 - The lifecycle rule, which loads with a design spec, says what the
   spec names and what belongs in the technical design.
