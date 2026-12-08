@@ -18,9 +18,9 @@ Run `<loader> --print` from the repository root and show its block as
 one table — key, value, source — with the first line's root and files
 above it. Where the line says `no settings directory` — no
 `.working-process/` in this checkout or, in a worktree, in the main
-checkout — this is the first run: nothing is recorded yet, the hook
-has been silent, and this skill makes the first write; `--set` creates
-the directory. In a worktree whose own checkout has no
+checkout — nothing is recorded yet, the hook has been silent, and this
+skill makes the first write; `--set` creates the directory. In a
+worktree whose own checkout has no
 `.working-process/`, the block still lists the main checkout's
 personal answers, with `team: settings.md (absent)`: team keys are
 unset here until a team answer is written, which creates the
@@ -79,10 +79,11 @@ passes it with a notice.
 ## 3. Preview, then write
 
 For each answer run `<loader> --set --dry-run <key> <value>` and show
-what it prints: the file, the line it would insert or replace, the
-duplicate lines it would remove, the `.gitignore` it would create, and
-the note where a hand-made worktree file shadows the destination —
-then `<loader> --set <key> <value>`. Where the preview shows lines a
+what it prints: the file, the line it would insert, replace or leave
+unchanged, the duplicate lines it would remove, the files it would
+create or append to, the `error:` lines, and the note where a hand-made
+worktree file shadows the destination — then
+`<loader> --set <key> <value>`. Where the preview shows lines a
 duplicate would lose, show them before applying. Where `--set` exits
 non-zero, show its message and stop for that key. The fresh block
 `--set` prints supersedes the one from session start for the rest of

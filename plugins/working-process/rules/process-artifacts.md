@@ -34,13 +34,14 @@ the directory gets. Assume no default:
   mode).
 
 Never ask when any signal is already present. Two signals are visible:
-only a `.gitignore` containing exactly `*` means ignored mode was
-chosen — one with any other content (e.g. a local pocket's `local-*`)
-signals nothing by itself — and a git-tracked file under the directory
+only a `.gitignore` containing exactly `*` means ignored mode was chosen
+— one with any other content (e.g. a local pocket's `local-*`) signals
+nothing by itself — and a git-tracked file under the directory
 (`git ls-files <dir>` non-empty) means tracked mode was chosen. The
-third is declared: the directory's settings key, read as the
-process-settings rule says — `dir.default`, unless an exception names
-the directory: `dir.docs/specs`, `dir.docs/technical-designs`,
+third signal is declared rather than visible: the directory's settings
+key, read as the process-settings rule says — `dir.default`, unless an
+exception names the directory: `dir.docs/specs`,
+`dir.docs/technical-designs`,
 `dir.docs/plans`, `dir.docs/domain`, `dir.docs/code-review` or
 `dir..superpowers`, which covers the whole `.superpowers/` family. The
 block lists each exception's effective value, an absent exception

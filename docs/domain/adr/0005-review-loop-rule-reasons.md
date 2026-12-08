@@ -15,6 +15,8 @@ grouped by rule.
 - **Citations are checked after the relay.** A wrong citation in
   conversation costs a correction; one written into the record outlives
   the loop. A precise citation reads like verification and is not one.
+- **`propagation-gate:` holds the scripts' own output.** A bare "passed"
+  can be written without running them.
 - **Audits write no dispatch record.** Their results already live in gate
   lines, edits and the `integrity:` stamp, and a record would give one
   fact a second home.

@@ -94,9 +94,9 @@ personal file, and prints the fresh block, which supersedes the old
 one for the rest of the session. A directory's first-create question
 records that directory's own exception, never `dir.default`. The
 `process-setup` skill, when available, collects every unset key in one
-sitting and migrates `CLAUDE.md` notes. Where no block names the
-loader, the option is withheld: the answer holds for the session, and
-the session says it was not recorded. Nothing writes a settings file
-directly; a team's suggestion for a personal key is the one
-hand-written line. How a write happens — destination, insertion,
-replacement, duplicates, validation — is the loader's alone.
+sitting and migrates `CLAUDE.md` notes. Where no block names the loader,
+"and record" is withheld: the answer holds for the session, and the
+session says it was not recorded. Nothing writes a settings file
+directly; a team's suggestion for a personal key is the one hand-written
+line. How a write happens — destination, insertion, replacement,
+duplicates, validation — is the loader's alone.

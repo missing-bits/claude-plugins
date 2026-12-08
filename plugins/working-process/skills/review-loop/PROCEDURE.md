@@ -40,6 +40,9 @@ available:
   section, from
   `sed '1,/^---$/d' <file> | awk '/^## Review rounds/{s=1;next} /^## /{s=0} !s' | wc -l`,
   or with the `sed` stage dropped for a document without frontmatter.
+  A verdict record on a document also carries one `propagation-gate:`
+  line for each summary line the gate's Document checks printed, or one
+  saying why they did not run.
   The header carries no `ticket`. It goes to `.claude/working-process/`
   at the repo root (`git rev-parse --show-toplevel`). A record survives
   compaction, the session's end and a branch switch, and no more. Audits
@@ -508,11 +511,11 @@ besides. Where the audit runs instead, it discharges that debt for both
 documents it read. The other arm stays per-document: choosing it
 dispatches one full-document architect round on each document that
 carries chain debt, each discharging the debt of the one it read, and
-plan-writing waits for every verdict so dispatched. The brief confirms
-the auditor's two preconditions: every edit from the conversation is
-written to disk; and the propagation gate above has passed, leaving no
-confirmed hit — the scripts alone where the `propagation-auditor` agent
-is not available.
+plan-writing waits for every verdict so dispatched. Every integrity
+audit's brief, a pair's or not, confirms the auditor's two
+preconditions: every edit from the conversation is written to disk; and
+the propagation gate above has passed, leaving no confirmed hit — the
+scripts alone where the `propagation-auditor` agent is not available.
 
 ### Per-round commits on a document branch
 
@@ -531,7 +534,8 @@ developer has a convention: **per-round commits on a document branch.**
 When the developer authorizes it, the loop commits the documents a round
 changed, once per round, as the round's last act. The commit names as
 its pathspec every document the round changed. Where the commit holds
-anything else, the session reports it and changes nothing.
+anything else, the session reports it and changes nothing. The loop
+never bypasses a hook; a commit a hook refuses is reported, not forced.
 
 The commits go to a local branch named `<topic>.docs`, never to the
 topic branch itself.

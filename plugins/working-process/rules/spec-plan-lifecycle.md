@@ -79,13 +79,14 @@ base: master        # optional: branch the topic branch was cut from
   gain a resolution date — `adversary: concerns (resolved 2026-07-16)` —
   plus a body note saying what resolved them. A fresh round replaces the
   whole value as usual. A `blocking` verdict the developer closes by
-  explicit adjudication instead of a fresh round takes the same form with
-  its own token — `architect: blocking (adjudicated 2026-08-17)` — and
-  the round's ledger record as that body note. On a plan both wait for
-  the confirming round: neither is written while the latest round
+  explicit adjudication instead of a fresh round takes the same form
+  with its own token — `architect: blocking (adjudicated 2026-08-17)` —
+  and the round's ledger record as that body note. On a plan both wait
+  for the confirming round: neither is written while the latest round
   heading is diff-scoped, unless the plan is already `implemented`,
-  where the annotation — or the developer's adjudication — is written
-  citing that standing decision. Its body note is written too: a note
+  where the annotation is written citing that standing decision, while a
+  `blocking` verdict still waits for the developer's adjudication, which
+  the status does not supply. Its body note is written too: a note
   recording what resolved a verdict is a process record, which the
   implemented-document rule above excepts from its frontmatter-only
   clause, as it excepts `, debt discharged <date>`.

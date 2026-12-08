@@ -669,8 +669,9 @@ _Avoid_: report back, forward (as the term)
 **Dispatch record**:
 The file a dispatcher writes before relaying a background agent's
 result — one dispatch, one file, holding what the agent returned
-verbatim under a header of date, agent, model self-report, subject and
-size, where a document was reviewed. Kept per
+verbatim under a header of date, agent, model self-report, subject and,
+where a document was reviewed, size and the propagation gate's summary
+lines. Kept per
 subject under `.claude/working-process/<stem>/`, git-ignored, and NOT a
 Process directory — a per-checkout store under the `.claude/` config
 namespace, as Private memory is a per-user one. It survives compaction,
