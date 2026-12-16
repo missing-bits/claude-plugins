@@ -11,7 +11,9 @@ line, in this order — `scope:` (`team` or `personal`), `values:` (the
 allowed values, separated by ` | `, or the token `<path>`, a
 directory under `docs/` that the loader checks — see `ticket.root`), `default:` (a value, or `unset`
 where the rule asks), `read-by:` (the files that read the key,
-comma-separated, relative to `plugins/`) and `question:` (what the
+comma-separated, relative to `plugins/`; plugins kept in their own
+repositories, such as python-standards and salesforce-standards, read
+keys too and are not listed) and `question:` (what the
 skill asks, and the comment `--set` writes above the key). A `dir.`
 key other than `dir.default` is an exception: absent, it inherits
 `dir.default`'s effective value. A key is never renamed; the marker for
@@ -63,7 +65,7 @@ question: Which mode does docs/domain/ get, as an exception to dir.default — t
 scope: team
 values: tracked | ignored
 default: unset
-read-by: working-process/rules/process-artifacts.md, python-standards/commands/python-review.md, salesforce-standards/commands/salesforce-review.md
+read-by: working-process/rules/process-artifacts.md
 question: Which mode does docs/code-review/ get, as an exception to dir.default — tracked or ignored?
 
 ## dir..superpowers
@@ -135,5 +137,5 @@ question: May the review loop commit the documents a round changed, once per rou
 scope: team
 values: <path>
 default: unset
-read-by: working-process/skills/process-setup/SKILL.md, working-process/rules/spec-plan-lifecycle.md, working-process/rules/technical-design.md, working-process/rules/process-artifacts.md, working-process/rules/workflow.md, working-process/rules/ticket-frontmatter.md, working-process/rules/review-reports.md, python-standards/commands/python-review.md, salesforce-standards/commands/salesforce-review.md
+read-by: working-process/skills/process-setup/SKILL.md, working-process/rules/spec-plan-lifecycle.md, working-process/rules/technical-design.md, working-process/rules/process-artifacts.md, working-process/rules/workflow.md, working-process/rules/ticket-frontmatter.md, working-process/rules/review-reports.md
 question: Which directory under docs/ holds one directory per ticket, if the project keeps them?
