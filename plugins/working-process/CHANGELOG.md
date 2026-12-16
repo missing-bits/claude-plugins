@@ -2,6 +2,12 @@
 
 Released versions of this plugin, newest first.
 
+## 0.22.1 — 2026-12-16
+
+- The settings key registry lists only readers inside this repository;
+  python-standards and salesforce-standards, now in their own
+  repositories, still read `dir.docs/code-review` and `ticket.root`.
+
 ## 0.22.0 — 2026-12-08
 
 - The lifecycle rule, which loads with a design spec, says what the

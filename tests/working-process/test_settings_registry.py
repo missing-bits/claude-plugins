@@ -92,7 +92,7 @@ class RegistryShapeTest(unittest.TestCase):
 
 FENCE_RE = re.compile(r"^```")
 TOKEN_RE = re.compile(r"`([^`\n]+)`")
-SCAN_PLUGINS = ("working-process", "project-memory", "python-standards", "salesforce-standards")
+SCAN_PLUGINS = ("working-process", "project-memory")
 SCAN_DIRS = ("rules", "skills", "agents", "commands")
 
 
