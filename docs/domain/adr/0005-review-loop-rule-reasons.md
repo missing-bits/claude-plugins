@@ -19,7 +19,9 @@ grouped by rule.
   can be written without running them.
 - **Audits write no dispatch record.** Their results already live in gate
   lines, edits and the `integrity:` stamp, and a record would give one
-  fact a second home.
+  fact a second home. The exact model and the tokens had no home, so each
+  run takes one line in `audits.md`, with its confirmed hits beside them:
+  the cost says little without the yield.
 - **Parallel rounds from two sessions are tolerated.** An interleave can
   leave a hole in a diff-scoped chain that no round read. The audit and
   the full-document round, which read the whole document, are the

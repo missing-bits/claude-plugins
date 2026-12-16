@@ -8,6 +8,8 @@ shape, not an improvised one. The rounds live under one section,
 
     ### <ISO date> — <agent>, <model>, <verdict> (round N[, <scope>])
 
+`<model>` is the dispatch record's `model:` value, copied whole.
+
 The scope token admits two values, `diff-scoped` and `full-document`,
 and is omitted only on a round predating the distinction. A recovery
 reading keys on the absence of `full-document`, so a full-document round

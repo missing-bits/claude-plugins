@@ -52,8 +52,21 @@ available:
   saying why they did not run.
   The header carries no `ticket`. It goes to `.claude/working-process/`
   at the repo root (`git rev-parse --show-toplevel`). A record survives
-  compaction, the session's end and a branch switch, and no more. Audits
-  write none.
+  compaction, the session's end and a branch switch, and no more.
+- An audit writes no dispatch record; each of its runs takes one line
+  instead, appended to `audits.md` in the subject's directory of the same
+  store:
+
+      <ISO date> <agent>, <model>, <outcome>; usage: <as above>
+
+  `<agent>` is `propagation-auditor` or `integrity-auditor`, and
+  `<model>` and the usage come from the run's transcript as in a dispatch
+  record. `<outcome>` is `hits: <confirmed> confirmed of <reported>`, an
+  integrity audit's defects counted the same way; `0 confirmed of 0` is a
+  clean run. A run whose report is discarded or earns no reliance reads
+  `discarded`, and one that returned nothing reads `failed`: both cost
+  tokens. The line is written once the run's hits are disposed, and an
+  audit pair takes one line, under its design spec.
 - The store is git-ignored by a `.gitignore` containing exactly `*`.
   Before writing a record the dispatcher ensures that file holds exactly
   that, rather than writing it once. A project already ignoring

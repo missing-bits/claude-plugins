@@ -7,6 +7,8 @@ Released versions of this plugin, newest first.
 - A dispatch record carries a `usage:` line: the run's input,
   cache-write, cache-read and output tokens, read from the agent's
   transcript.
+- Each audit run takes one line in the subject's `audits.md`: its model,
+  its confirmed and reported hits, and its tokens.
 - Every agent self-reports its model's family alone. The record, the
   round heading and the relay take the exact model from the transcript.
 

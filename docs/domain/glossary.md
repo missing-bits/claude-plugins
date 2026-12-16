@@ -677,7 +677,8 @@ Process directory — a per-checkout store under the `.claude/` config
 namespace, as Private memory is a per-user one. It survives compaction,
 the session's end and a branch switch, and no more: that bound is what
 lets a Relay condense. Never a Review report, the counted document one
-code-review run writes.
+code-review run writes, and never an audit's: an audit run takes one
+line in the subject's `audits.md`.
 _Avoid_: dispatch log, transcript file
 
 **Session skill**:
