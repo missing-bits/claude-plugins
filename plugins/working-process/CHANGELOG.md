@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.22.1 — 2026-12-16
 
 - The settings key registry lists only readers inside this repository;
   python-standards and salesforce-standards, now in their own
