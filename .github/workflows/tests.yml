@@ -1,0 +1,17 @@
+# Runs on pushes to develop too: topics merge there by fast-forward, without a PR.
+name: tests
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests/working-process
