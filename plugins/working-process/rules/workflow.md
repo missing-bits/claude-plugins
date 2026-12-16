@@ -185,7 +185,11 @@ skill is available.
 
 Model selection for these dispatches: always name the model explicitly —
 an omitted model inherits the session's model, defeating the heuristic
-in both directions. Reviews are never dispatched on the cheapest
+in both directions. Count the rungs over every family the Agent tool's
+`model` parameter offers, ordered by capability, whatever family the
+session runs on, and dispatch on exactly the family the rung names:
+the top one for "most capable", the second for "one family below", even
+where that is costlier or cheaper than the session's own. Reviews are never dispatched on the cheapest
 available family. Consultations — the `*-consult` agents — dispatch on
 the most capable available model, named like any dispatch; a consultation
 is not a review, returns no verdict, and never gets a fallback record or

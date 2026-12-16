@@ -35,7 +35,7 @@ available:
   from the relay. It goes under a header of plain lines, not a `---`
   block, with the keys `date:`, `agent:`, `model:`, `usage:`, `subject:`
   and — where a document was reviewed — `size: <lines>`. `model:` carries
-  the transcript's model, the self-report in parentheses where the
+  the transcript's full model identifier, the self-report in parentheses where the
   families differ. `usage:` carries the run's tokens by billing class;
   this command prints the whole line:
   `jq -rs '[.[] | select(.type=="assistant") | .message] | group_by(.id) | map(last.usage) | "usage: input \(map(.input_tokens // 0) | add), cache-write \(map(.cache_creation_input_tokens // 0) | add), cache-read \(map(.cache_read_input_tokens // 0) | add), output \(map(.output_tokens // 0) | add)"' <transcript>`.
@@ -292,10 +292,13 @@ fixes its hits, and repeats until no confirmed hit remains; before every
 re-dispatch the scripts run again first. The gate passes once every hit
 from either side is disposed, and the relay reports the scripts'
 dispositions, their summary lines (the `document-check:` and
-`decision-coverage:` lines) and the auditor's hits together. An audit
+`decision-coverage:` lines) and the auditor's hits together. Before that
+relay, every audit run of the episode, a clean, dead or discarded one
+included, has its line in `audits.md`. An audit
 whose document changed during the run does not pass the gate: its report
 is discarded unwritten, and the gate runs again without spending one of
-the episode's re-dispatches. Without the agent installed the scripts are
+the episode's re-dispatches. A run that died or returned nothing is
+replaced on the same tier and spends none either. Without the agent installed the scripts are
 the gate, and the gate lines and the held batch apply to their hits as
 above. A hit's fix is licensed by its own derivation, so a hit waits for
 the developer in one named exception, for coverage hits. The `ledger`

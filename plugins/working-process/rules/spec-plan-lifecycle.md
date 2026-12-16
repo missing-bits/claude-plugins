@@ -168,7 +168,7 @@ base: master        # optional: branch the topic branch was cut from
   model the API recorded, read as its family, decides the comparison:
   `jq -r 'select(.type=="assistant") | .message.model' <transcript> | sort -u`.
   The record, the round heading and the relay carry the transcript's
-  model, with the self-report beside it in parentheses where the
+  full model identifier, with the self-report beside it in parentheses where the
   families differ. Without a readable transcript, or where the command
   prints nothing, the self-report decides and takes the model's place,
   and the relay calls it unchecked, never a match. Committed examples of the
