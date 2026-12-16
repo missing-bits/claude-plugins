@@ -2,6 +2,14 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- A dispatch record carries a `usage:` line: the run's input,
+  cache-write, cache-read and output tokens, read from the agent's
+  transcript.
+- Every agent self-reports its model's family alone. The record, the
+  round heading and the relay take the exact model from the transcript.
+
 ## 0.22.1 — 2026-12-16
 
 - The settings key registry lists only readers inside this repository;

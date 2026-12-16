@@ -33,9 +33,16 @@ available:
   Where that prints nothing, the agent's final assistant text is the
   report; where no transcript is readable, the record says it was copied
   from the relay. It goes under a header of plain lines, not a `---`
-  block, with the keys `date:`, `agent:`, `model:`, `subject:` and —
-  where a document was reviewed — `size: <lines>`. `model:` carries the
-  transcript's model, the self-report in parentheses where they differ.
+  block, with the keys `date:`, `agent:`, `model:`, `usage:`, `subject:`
+  and — where a document was reviewed — `size: <lines>`. `model:` carries
+  the transcript's model, the self-report in parentheses where the
+  families differ. `usage:` carries the run's tokens by billing class;
+  this command prints the whole line:
+  `jq -rs '[.[] | select(.type=="assistant") | .message] | group_by(.id) | map(last.usage) | "usage: input \(map(.input_tokens // 0) | add), cache-write \(map(.cache_creation_input_tokens // 0) | add), cache-read \(map(.cache_read_input_tokens // 0) | add), output \(map(.output_tokens // 0) | add)"' <transcript>`.
+  It counts each message once, since the transcript repeats a message's
+  usage on several lines, and leaves out any helper the agent spawned.
+  Where no transcript is readable, or the command fails or prints `null`,
+  the line reads `usage: not available`.
   `size:` is the body's line count without the `## Review rounds`
   section, from
   `sed '1,/^---$/d' <file> | awk '/^## Review rounds/{s=1;next} /^## /{s=0} !s' | wc -l`,
@@ -71,7 +78,7 @@ available:
   only when a second record lands in the same second, so it takes the
   lowest free counter suffix instead: `-2`, then `-3`.
 - The relay opens with one header line, then one line per finding. The
-  header carries the verdict, the model self-report, the finding count
+  header carries the verdict, the model, the finding count
   by severity, how many decisions await the developer, and — where a
   document was reviewed — its size and the change since the previous
   record of the same document and agent; with no earlier record carrying

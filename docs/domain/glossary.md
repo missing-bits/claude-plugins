@@ -558,7 +558,7 @@ _Avoid_: review log, findings table, round log
 
 **Round heading**:
 The record of one dispatch, opening a round's block in the
-disposition ledger: date, agent, model self-report, verdict, ordinal and
+disposition ledger: date, agent, model, verdict, ordinal and
 scope. Those dispatch-time fields are immutable — they say what one
 reviewer was given and returned — while a later event about that round
 appends after the heading's closing parenthesis, never inside it. The
@@ -658,7 +658,7 @@ _Avoid_: review agent (unqualified), reviewer agent
 **Relay**:
 The delivery of a background agent's result to the developer before any
 further action on it — a verdict agent's report before its stamp (a
-header carrying the verdict, the model self-report, the counts and —
+header carrying the verdict, the model, the counts and —
 where a document was reviewed — its size and change, then
 one line per finding, that list never condensed), a consultation's
 Contribution digested one paragraph per focusing question. Either way it
@@ -669,7 +669,7 @@ _Avoid_: report back, forward (as the term)
 **Dispatch record**:
 The file a dispatcher writes before relaying a background agent's
 result — one dispatch, one file, holding what the agent returned
-verbatim under a header of date, agent, model self-report, subject and,
+verbatim under a header of date, agent, model, token usage, subject and,
 where a document was reviewed, size and the propagation gate's summary
 lines. Kept per
 subject under `.claude/working-process/<stem>/`, git-ignored, and NOT a

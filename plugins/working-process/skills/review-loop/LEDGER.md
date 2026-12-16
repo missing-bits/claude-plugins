@@ -6,7 +6,7 @@ The body record a `concerns` or `blocking` round owes has a canonical
 shape, not an improvised one. The rounds live under one section,
 `## Review rounds`, and each round opens with a heading:
 
-    ### <ISO date> — <agent>, <model self-report>, <verdict> (round N[, <scope>])
+    ### <ISO date> — <agent>, <model>, <verdict> (round N[, <scope>])
 
 The scope token admits two values, `diff-scoped` and `full-document`,
 and is omitted only on a round predating the distinction. A recovery

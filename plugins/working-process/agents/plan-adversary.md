@@ -159,7 +159,7 @@ decision settles it, the finding says the question is the developer's.
 
     {
       "subject": "<path of the reviewed plan — the dispatcher routes the stamp by this, never by dispatch order>",
-      "model": "<family plus version this review actually ran on, e.g. opus 4.8>",
+      "model": "<the family this review actually ran on, without a version>",
       "verdict": "LGTM" | "concerns" | "blocking",
       "findings": [
         {
