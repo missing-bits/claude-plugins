@@ -1,9 +1,8 @@
-# Runs on pushes to develop too: topics merge there by fast-forward, without a PR.
+# Runs on every push: topics merge into develop by fast-forward, without a PR.
 name: tests
 
 on:
   push:
-    branches: [develop]
   pull_request:
 
 permissions:
