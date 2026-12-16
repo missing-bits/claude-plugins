@@ -1,0 +1,3 @@
+#!/bin/sh
+# Enable once per clone: git config core.hooksPath .githooks
+exec mise x gitleaks@8.30.1 -- gitleaks git --pre-commit --staged --redact --no-banner --verbose

@@ -17,6 +17,17 @@ Repo conventions load automatically from `.claude/rules/` — plugin
 authoring, versioning, marketplace sync, and public-repo hygiene. They
 override defaults; follow them.
 
+## Secret and personal-data scan
+
+gitleaks scans every commit, in a pre-commit hook and in CI, for secrets,
+e-mail addresses and home paths; `.gitleaks.toml` holds the rules. It
+cannot recognise personal, company or client names. Enable the hook once
+per clone (it runs gitleaks through mise):
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Worktrees and topic branches
 
 Feature work happens on a topic branch named `feature/<issue>-<short-name>`

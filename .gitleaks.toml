@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "email"
+description = "E-mail address"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+[[rules.allowlists]]
+description = "Reserved example domains and Git SSH remotes"
+regexes = ['''@(?:[A-Za-z0-9-]+\.)*example\.(?:com|org|net|invalid)$''', '''^git@github\.com$''']
+
+[[rules]]
+id = "home-path"
+description = "Machine-specific home path"
+# The group makes the user name the secret; the default allowlist passes a secret that starts with /home.
+regex = '''(?:/home|/Users)/([A-Za-z0-9._-]+)'''
