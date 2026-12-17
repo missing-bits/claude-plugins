@@ -33,9 +33,16 @@ available:
   Where that prints nothing, the agent's final assistant text is the
   report; where no transcript is readable, the record says it was copied
   from the relay. It goes under a header of plain lines, not a `---`
-  block, with the keys `date:`, `agent:`, `model:`, `subject:` and —
-  where a document was reviewed — `size: <lines>`. `model:` carries the
-  transcript's model, the self-report in parentheses where they differ.
+  block, with the keys `date:`, `agent:`, `model:`, `usage:`, `subject:`
+  and — where a document was reviewed — `size: <lines>`. `model:` carries
+  the transcript's full model identifier, the self-report in parentheses where the
+  families differ. `usage:` carries the run's tokens by billing class;
+  this command prints the whole line:
+  `jq -rs '[.[] | select(.type=="assistant") | .message] | group_by(.id) | map(last.usage) | "usage: input \(map(.input_tokens // 0) | add), cache-write \(map(.cache_creation_input_tokens // 0) | add), cache-read \(map(.cache_read_input_tokens // 0) | add), output \(map(.output_tokens // 0) | add)"' <transcript>`.
+  It counts each message once, since the transcript repeats a message's
+  usage on several lines, and leaves out any helper the agent spawned.
+  Where no transcript is readable, or the command fails or prints `null`,
+  the line reads `usage: not available`.
   `size:` is the body's line count without the `## Review rounds`
   section, from
   `sed '1,/^---$/d' <file> | awk '/^## Review rounds/{s=1;next} /^## /{s=0} !s' | wc -l`,
@@ -45,8 +52,21 @@ available:
   saying why they did not run.
   The header carries no `ticket`. It goes to `.claude/working-process/`
   at the repo root (`git rev-parse --show-toplevel`). A record survives
-  compaction, the session's end and a branch switch, and no more. Audits
-  write none.
+  compaction, the session's end and a branch switch, and no more.
+- An audit writes no dispatch record; each of its runs takes one line
+  instead, appended to `audits.md` in the subject's directory of the same
+  store:
+
+      <ISO date> <agent>, <model>, <outcome>; usage: <as above>
+
+  `<agent>` is `propagation-auditor` or `integrity-auditor`, and
+  `<model>` and the usage come from the run's transcript as in a dispatch
+  record. `<outcome>` is `hits: <confirmed> confirmed of <reported>`, an
+  integrity audit's defects counted the same way; `0 confirmed of 0` is a
+  clean run. A run whose report is discarded or earns no reliance reads
+  `discarded`, and one that returned nothing reads `failed`: both cost
+  tokens. The line is written once the run's hits are disposed, and an
+  audit pair takes one line, under its design spec.
 - The store is git-ignored by a `.gitignore` containing exactly `*`.
   Before writing a record the dispatcher ensures that file holds exactly
   that, rather than writing it once. A project already ignoring
@@ -71,7 +91,7 @@ available:
   only when a second record lands in the same second, so it takes the
   lowest free counter suffix instead: `-2`, then `-3`.
 - The relay opens with one header line, then one line per finding. The
-  header carries the verdict, the model self-report, the finding count
+  header carries the verdict, the model, the finding count
   by severity, how many decisions await the developer, and — where a
   document was reviewed — its size and the change since the previous
   record of the same document and agent; with no earlier record carrying
@@ -272,10 +292,13 @@ fixes its hits, and repeats until no confirmed hit remains; before every
 re-dispatch the scripts run again first. The gate passes once every hit
 from either side is disposed, and the relay reports the scripts'
 dispositions, their summary lines (the `document-check:` and
-`decision-coverage:` lines) and the auditor's hits together. An audit
+`decision-coverage:` lines) and the auditor's hits together. Before that
+relay, every audit run of the episode, a clean, dead or discarded one
+included, has its line in `audits.md`. An audit
 whose document changed during the run does not pass the gate: its report
 is discarded unwritten, and the gate runs again without spending one of
-the episode's re-dispatches. Without the agent installed the scripts are
+the episode's re-dispatches. A run that died or returned nothing is
+replaced on the same tier and spends none either. Without the agent installed the scripts are
 the gate, and the gate lines and the held batch apply to their hits as
 above. A hit's fix is licensed by its own derivation, so a hit waits for
 the developer in one named exception, for coverage hits. The `ledger`

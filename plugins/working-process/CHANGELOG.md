@@ -2,6 +2,21 @@
 
 Released versions of this plugin, newest first.
 
+## 0.23.0 — 2026-12-17
+
+- A dispatch record carries a `usage:` line: the run's input,
+  cache-write, cache-read and output tokens, read from the agent's
+  transcript.
+- Each audit run takes one line in the subject's `audits.md`: its model,
+  its confirmed and reported hits, and its tokens.
+- Every agent self-reports its model's family alone. The record, the
+  round heading and the relay take the exact model from the transcript.
+- A dispatch's tier is counted over every family the Agent tool offers,
+  never from the session's own model: a session on a lower family took
+  itself for the most capable one.
+- Replacing an audit run that died spends none of the gate episode's
+  re-dispatches.
+
 ## 0.22.1 — 2026-12-16
 
 - The settings key registry lists only readers inside this repository;

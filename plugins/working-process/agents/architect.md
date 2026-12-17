@@ -30,7 +30,7 @@ finding (evidence = that file), not only a call-out.
 The report opens with a labeled **Subject** line — the path of the
 reviewed document (a bare question has no path — say so instead) —
 then a one-line **model self-report** — the model this review actually
-ran on, as family plus version (e.g. "opus 4.8") — before any section.
+ran on, as the family alone, without a version — before any section.
 The dispatcher routes the stamp by the Subject line and compares the
 self-report against the dispatched and prescribed tiers before
 stamping.

@@ -558,7 +558,7 @@ _Avoid_: review log, findings table, round log
 
 **Round heading**:
 The record of one dispatch, opening a round's block in the
-disposition ledger: date, agent, model self-report, verdict, ordinal and
+disposition ledger: date, agent, model, verdict, ordinal and
 scope. Those dispatch-time fields are immutable — they say what one
 reviewer was given and returned — while a later event about that round
 appends after the heading's closing parenthesis, never inside it. The
@@ -658,7 +658,7 @@ _Avoid_: review agent (unqualified), reviewer agent
 **Relay**:
 The delivery of a background agent's result to the developer before any
 further action on it — a verdict agent's report before its stamp (a
-header carrying the verdict, the model self-report, the counts and —
+header carrying the verdict, the model, the counts and —
 where a document was reviewed — its size and change, then
 one line per finding, that list never condensed), a consultation's
 Contribution digested one paragraph per focusing question. Either way it
@@ -669,7 +669,7 @@ _Avoid_: report back, forward (as the term)
 **Dispatch record**:
 The file a dispatcher writes before relaying a background agent's
 result — one dispatch, one file, holding what the agent returned
-verbatim under a header of date, agent, model self-report, subject and,
+verbatim under a header of date, agent, model, token usage, subject and,
 where a document was reviewed, size and the propagation gate's summary
 lines. Kept per
 subject under `.claude/working-process/<stem>/`, git-ignored, and NOT a
@@ -677,7 +677,8 @@ Process directory — a per-checkout store under the `.claude/` config
 namespace, as Private memory is a per-user one. It survives compaction,
 the session's end and a branch switch, and no more: that bound is what
 lets a Relay condense. Never a Review report, the counted document one
-code-review run writes.
+code-review run writes, and never an audit's: an audit run takes one
+line in the subject's `audits.md`.
 _Avoid_: dispatch log, transcript file
 
 **Session skill**:

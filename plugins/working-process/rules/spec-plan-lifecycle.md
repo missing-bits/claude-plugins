@@ -158,8 +158,8 @@ base: master        # optional: branch the topic branch was cut from
   explicit
   request, the stamp is informational and goes stale silently. Staleness
   joins no Unfinished-work entry: it is a recomputation, not a grep.
-- Verdict agents self-report the model they ran on (family plus version);
-  the dispatcher compares it against the dispatched and prescribed
+- Verdict agents self-report the family of the model they ran on, never
+  a version, which they cannot report reliably; the dispatcher compares it against the dispatched and prescribed
   tiers before stamping, and each round's verdict, model, and date are
   recorded in the document body. A self-report cannot reveal a
   substituted model — thirteen runs dispatched on one family ran on
@@ -167,11 +167,11 @@ base: master        # optional: branch the topic branch was cut from
   transcript is readable (in Claude Code, the task's output file) the
   model the API recorded, read as its family, decides the comparison:
   `jq -r 'select(.type=="assistant") | .message.model' <transcript> | sort -u`.
-  Where it differs from the self-report, the record, the round heading
-  and the relay carry the transcript's model, the self-report beside it
-  in parentheses. Without a readable transcript, or where the command
-  prints nothing, the self-report comparison runs as before and the
-  relay calls it unchecked, never a match. Committed examples of the
+  The record, the round heading and the relay carry the transcript's
+  full model identifier, with the self-report beside it in parentheses where the
+  families differ. Without a readable transcript, or where the command
+  prints nothing, the self-report decides and takes the model's place,
+  and the relay calls it unchecked, never a match. Committed examples of the
   bare fallback form use
   placeholders (as above) so they never match the Unfinished-work list.
 - `branch` and `base` appear once the topic branch exists — never guessed
