@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.23.0 — 2026-12-17
 
 - A dispatch record carries a `usage:` line: the run's input,
   cache-write, cache-read and output tokens, read from the agent's
