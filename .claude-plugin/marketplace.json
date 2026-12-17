@@ -11,12 +11,12 @@
     },
     {
       "name": "python-standards",
-      "source": { "source": "github", "repo": "missing-bits/python-standards" },
+      "source": { "source": "url", "url": "https://github.com/missing-bits/python-standards.git" },
       "description": "Python coding standards for the uv + ruff + pytest + pyright toolchain: area skills, a code-review stack, a plan-review checklist, and a python-toolchain rule"
     },
     {
       "name": "salesforce-standards",
-      "source": { "source": "github", "repo": "missing-bits/salesforce-standards" },
+      "source": { "source": "url", "url": "https://github.com/missing-bits/salesforce-standards.git" },
       "description": "Salesforce coding standards for the sf CLI toolchain: area skills for Apex, Apex triggers, LWC, Flow, data and security model plus maintenance-first legacy UI, a code-review stack, a plan-review checklist, and a salesforce-toolchain rule"
     },
     {
@@ -26,12 +26,12 @@
     },
     {
       "name": "tooling-standards",
-      "source": { "source": "github", "repo": "missing-bits/tooling-standards" },
+      "source": { "source": "url", "url": "https://github.com/missing-bits/tooling-standards.git" },
       "description": "Standards for working with developer tools"
     },
     {
       "name": "elixir-standards",
-      "source": { "source": "github", "repo": "missing-bits/elixir-standards" },
+      "source": { "source": "url", "url": "https://github.com/missing-bits/elixir-standards.git" },
       "description": "Elixir coding standards for the Mix + ExUnit + Ecto + Phoenix toolchain"
     }
   ]
